@@ -2,9 +2,11 @@ MyData <- read.csv("data/trees.csv", header = TRUE)
 print(names(MyData))
 print(head(MyData))
 
-"Species" %in% names(MyData)
-"Distance.m" %in% names(MyData)
-"Angle.degrees" %in% names(MyData)
+required_cols <- c("Species", "Distance.m", "Angle.degrees")
+
+if (!identical(names(MyData), required_cols)) {
+    stop("Invalid CSV header: expected Species, Distance.m, Angle.degrees")
+}
 
 #check if it's numeric and finite, 0 < Distance.m <= 100, and 0 < Angle.degrees < 90
 

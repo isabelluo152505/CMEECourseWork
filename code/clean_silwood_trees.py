@@ -70,17 +70,18 @@ def validate_record(
         "Reactor Wood"
     ]
     if not location:
-            reasons.append("missing location")
+        reasons.append("missing location")
     else:
         matched_location = None
 
         for place in locations:
             if location.lower() == place.lower():
-                matched_location = place 
+                matched_location = place
                 break
-    if matched_location is None:
+
+        if matched_location is None:
             reasons.append("invalid location")
-    else:
+        else:
             cleaned["location"] = matched_location
 
     genus = row["genus"].strip()
@@ -98,12 +99,13 @@ def validate_record(
     else:
         for name in genera:
             if genus.lower() == name.lower():
-                matched_genus = name 
+                matched_genus = name
                 break
-    if matched_genus is None:
-        reasons.append("invalid genus")
-    else:
-        cleaned["genus"] = matched_genus
+
+        if matched_genus is None:
+            reasons.append("invalid genus")
+        else:
+            cleaned["genus"] = matched_genus
 
     species_names = [
     "robur",
@@ -207,6 +209,7 @@ def process_records(
             }
             issues.append(issue)
     def get_record_id(record):
+        """Return the record ID used for sorting."""
         return record["record_id"]
 
     clean_records.sort(key=get_record_id)

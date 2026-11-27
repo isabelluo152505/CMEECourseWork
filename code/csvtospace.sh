@@ -25,9 +25,12 @@ fi
 
 filename=$(basename "$1")
 
-mkdir -p ../results
+if ! mkdir -p results; then
+    echo "Error. Could not create results directory." >&2
+    exit 1
+fi
 
-if ! tr "," " " < "$1" > "../results/${filename}.txt"; then
+if ! tr "," " " < "$1" > "results/${filename}.txt"; then
     echo "Error. Failed." >&2
     exit 1
 fi

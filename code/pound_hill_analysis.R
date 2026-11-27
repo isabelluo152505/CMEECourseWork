@@ -125,6 +125,9 @@ print(names(PlotRichness))
 
 length(unique(PlotRichness$Plot))
 
+
+dir.create("results", showWarnings = FALSE)
+
 write.csv(
   PlotRichness,
   file = "results/pound_hill_plot_richness.csv",
@@ -133,17 +136,10 @@ write.csv(
 
 file.exists("results/pound_hill_plot_richness.csv")
 
-stripchart(
-  MeanRichness ~ Cultivation,
-  data = PlotRichness,
-  method = "jitter",
-  vertical = TRUE,
-  pch = 19,
-  xlab = "Cultivation timing",
-  ylab = "Mean species richness per quadrat"
-)
 
 pdf("results/pound_hill_plot_richness.pdf")
+
+set.seed(1345)
 
 stripchart(
   MeanRichness ~ Cultivation,

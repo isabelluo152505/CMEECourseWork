@@ -26,9 +26,12 @@ echo "Creating a comma delimited version of $1 ..."
 
 filename=$(basename "$1")
 
-mkdir -p ../results
+if ! mkdir -p results; then
+    echo "Error. Could not create results directory." >&2
+    exit 1
+fi
 
-if ! tr "\t" "," < "$1" > "../results/${filename}.csv"; then
+if ! tr "\t" "," < "$1" > "results/${filename}.csv"; then
     echo "Error. Failed." >&2
     exit 1
 fi

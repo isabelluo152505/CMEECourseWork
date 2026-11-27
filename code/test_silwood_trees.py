@@ -1,3 +1,4 @@
+"""Check tree-record validation, processing, oak counts and CSV writing."""
 from clean_silwood_trees import validate_record
 
 row = {
@@ -135,3 +136,84 @@ assert oak_counts == [
     {"species": "robur", "count": "2"}
 ]
 
+
+missing_location_row = row.copy()
+missing_location_row["location"] = ""
+
+cleaned, reasons = validate_record(missing_location_row, 2, set())
+
+assert cleaned is None
+assert reasons == ["missing location"]
+
+
+
+missing_genus_row = row.copy()
+missing_genus_row["genus"] = ""
+
+cleaned, reasons = validate_record(missing_genus_row, 2, set())
+
+assert cleaned is None
+assert reasons == ["missing genus"]
+
+
+import csv
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from clean_silwood_trees import (
+    INPUT_FIELDS,
+    ISSUE_FIELDS,
+    OAK_COUNT_FIELDS,
+    write_csv,
+)
+
+
+flow_clean, flow_issues = process_records([row1, row2])
+flow_counts = summarise_oaks(flow_clean)
+
+assert len(flow_clean) == 1
+assert flow_clean[0]["record_id"] == "ST001"
+
+assert flow_issues == [
+    {
+        "source_row": "3",
+        "record_id": "ST002",
+        "reasons": "invalid location",
+    }
+]
+
+assert flow_counts == [{"species": "robur", "count": "1"}]
+
+
+with TemporaryDirectory() as temporary:
+    folder = Path(temporary)
+
+    tables = [
+        ("silwood_trees_clean.csv", INPUT_FIELDS, flow_clean),
+        ("silwood_tree_issues.csv", ISSUE_FIELDS, flow_issues),
+        ("oak_species_counts.csv", OAK_COUNT_FIELDS, flow_counts),
+    ]
+
+    for filename, fields, expected_rows in tables:
+        path = folder / filename
+        write_csv(path, fields, expected_rows)
+
+        with path.open(newline="", encoding="utf-8") as source:
+            reader = csv.DictReader(source)
+            assert reader.fieldnames == fields
+            assert list(reader) == expected_rows
+
+
+
+assert summarise_oaks([]) == []
+
+
+non_oak = row.copy()
+non_oak["genus"] = "Acer"
+non_oak["species"] = "pseudoplatanus"
+assert summarise_oaks([non_oak]) == []
+
+
+near_oak = row.copy()
+near_oak["genus"] = "Quercuss"
+assert summarise_oaks([near_oak]) == []
