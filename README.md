@@ -1,3 +1,5 @@
+For the current instructions for running and checking the complete portfolio, use the “Bootcamp Assignment 4: Cumulative computing portfolio” section below. The earlier Assignment 1–3 sections are retained as records of the formative submissions.
+
 Bootcamp Assignment 1: Unix, Shell and Git
 
 Project purpose
@@ -205,7 +207,7 @@ Isabel Zixiao Luo
 email: izl26@ic.ac.uk
 
 
-# Assignment 4: Cumulative computing portfolio
+# Bootcamp Assignment 4: Cumulative computing portfolio
 
 ## Project overview
 
@@ -645,7 +647,7 @@ Run:
 bash code/variables.sh oak "two words"
 ```
 
-This demonstrates command-line parameters, variables and interactive input. Enter a new string when prompted, followed by two integers when asked.
+This demonstrates command-line parameters, variables and interactive input. Run this command separately because the script waits for keyboard input. When prompted for a string, type `oak` and press Enter. When prompted for two integers, type `2 3` on the same line and press Enter. The sum should be `5`. Wait until the Terminal prompt returns before running the next command.
 
 I checked arguments containing spaces and running without arguments. Entering 2 and 3 gave a sum of 5.
 
@@ -848,13 +850,21 @@ No data files are used.
 
 #### using_name.py
 
-Run directly and compare with importing:
+Run directly:
 
 ```bash
 python3 code/using_name.py
-
-(cd code && python3 -c "import using_name")
 ```
+
+Direct execution prints `This module's name is: __main__`.
+
+Importing the module alone produces no output because its demonstration call is protected by the main guard. To display its name after importing, run:
+
+```bash
+(cd code && python3 -c "import using_name; print(using_name.module_name())")
+```
+
+This should print `using_name`.
 
 This demonstrates the different values of `__name__` when a file is run directly or imported.
 
@@ -1247,16 +1257,27 @@ Checks included direct tree-height calculations, comparison of both saved tree t
 
 For Pound Hill, I manually traced a quadrat into its plot mean, compared the PDF with the CSV, tested output creation without an existing results directory and checked repeated CSV output.
 
+
+## Final checks
+
+On 27 November 2026, I cloned the GitHub repository into a new directory and followed the Assignment 4 instructions in this README from the cloned repository root. I checked the revised work from Assignments 1–3 and all 30 in-class practice scripts in Shell, Python and R.
+
+The Python tests passed, both tree-height routes produced 120 records, and the Pound Hill summary contained 12 plots. I also inspected the generated tables and figures. Details of the normal, boundary, invalid-input and repeat-run checks, where applicable, are recorded in the revised-assignment and in-class practice script sections above.
+
+During this final run, I found that a few instructions needed clearer explanations. I updated the README with more specific input instructions and clearer explanations of the interactive steps and expected output.
+
+
 ## AI assistance
 
 AI Assistance
 23–27 November 2026
 
-I used ChatGPT as a tutor to help me understand the MQB course materials, including the course examples and the sections on Shell scripts, R and Python that I found challenging. It helped me understand error messages, make sense of error messages and identify errors in my existing code, and offered suggestions and helps whilst I was organising this README file.
+I used ChatGPT as a tutor to help me understand the MQB course materials, including the course examples and the sections on Shell scripts, R and Python that I found challenging. It helped me understand error messages, make sense of error messages and identify errors in my existing code, and offered suggestions and help whilst I was organising this README file.
 
 I also used ChatGPT to discuss formative feedback, give explanations on what needed to be improved, and seek hints when I encountered difficulties. It also suggested a few methods for verifying results.
 
 ## Author
 
 Isabel Zixiao Luo
+
 email: izl26@ic.ac.uk
